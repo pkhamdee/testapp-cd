@@ -30,6 +30,7 @@ build-and-test:
         sleep 7 &&
         cd .. &&
         bash /home/nutanix/testapp-cd/scripts/test.sh &&
+        cd /home/nutanix/testapp &&
         docker compose down -v
       "
 
