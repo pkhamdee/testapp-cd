@@ -1,6 +1,6 @@
 #!/bin/bash
 
-NEW_TAG=$(git rev-parse --short HEAD)
+NEW_TAG=$(/home/nutanix/testapp/git rev-parse --short HEAD)
 APP_DEPLOYMENT="./k8s-yamls/app-deployment.yaml"
 MONGODB_DEPLOYMENT="./k8s-yamls/mongodb-deployment.yaml"
 
