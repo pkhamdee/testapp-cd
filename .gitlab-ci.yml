@@ -1,0 +1,66 @@
+stages:
+  - test
+  - push
+  - tag
+
+
+build-and-test:
+  stage: test
+  image: docker_proxy_cache/library/alpine:3
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh bastion@$BASTION_IP "
+        cd /home/bastion/cicd-exercise &&
+        echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        git pull &&
+        bash scripts/build.sh &&
+        cd application &&
+        docker-compose up -d --build &&
+        sleep 7 &&
+        cd .. &&
+        bash scripts/test.sh &&
+        cd application &&
+        docker-compose down -v
+      "
+
+
+push-to-registry:
+  stage: push
+  image: docker_proxy_cache/library/alpine:3
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh bastion@$BASTION_IP "
+        cd /home/bastion/cicd-exercise &&
+        echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        git pull &&
+        bash scripts/push.sh"
+
+
+tag-yamls:
+  stage: tag
+  image: docker_proxy_cache/library/alpine:3
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh bastion@$BASTION_IP "
+        cd /home/bastion/cicd-exercise &&
+        echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        git pull &&
+        bash scripts/update-tags.sh"

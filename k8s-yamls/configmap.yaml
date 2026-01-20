@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: octopus-exam-config
+data:
+  DB_NAME: fruitsdb
+  DB_HOST: mongodb
+  DB_PORT: "27017"
+
