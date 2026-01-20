@@ -1,6 +1,6 @@
 #!/bin/bash
 
-COMMIT_SHORT_SHA=$(git rev-parse --short HEAD)
+COMMIT_SHORT_SHA=$(/home/nutanix/testapp/git rev-parse --short HEAD)
 GITLAB_REPO="10.38.252.79/demo/testapp:$COMMIT_SHORT_SHA"
 GITLAB_REPO_DB="10.38.252.79/demo/testapp-db:$COMMIT_SHORT_SHA"
 
