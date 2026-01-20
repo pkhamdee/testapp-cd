@@ -26,11 +26,11 @@ build-and-test:
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash /home/nutanix/testapp-cd/scripts/build.sh &&
-        docker-compose up -d --build &&
+        docker compose up -d --build &&
         sleep 7 &&
         cd .. &&
         bash /home/nutanix/testapp-cd/scripts/test.sh &&
-        docker-compose down -v
+        docker compose down -v
       "
 
 push-to-registry:
