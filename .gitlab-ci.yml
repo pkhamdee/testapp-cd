@@ -1,6 +1,3 @@
-variables:
-  GIT_SSL_NO_VERIFY: "true"
-
 stages:
   - test
   - push
@@ -19,19 +16,22 @@ build-and-test:
   script:
     - |
       ssh nutanix@$BASTION_IP "
+        cd /home/nutanix/testapp-cd &&
+        echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        git pull
+      "   
+    - |
+      ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
-        bash scripts/build.sh &&
-        cd application &&
+        bash /home/nutanix/testapp-cd/scripts/build.sh &&
         docker-compose up -d --build &&
         sleep 7 &&
         cd .. &&
-        bash scripts/test.sh &&
-        cd application &&
+        bash /home/nutanix/testapp-cd/scripts/test.sh &&
         docker-compose down -v
       "
-
 
 push-to-registry:
   stage: push
@@ -45,7 +45,7 @@ push-to-registry:
   script:
     - |
       ssh nutanix@$BASTION_IP "
-        cd /home/nutanix/testapp &&
+        cd /home/nutanix/testapp-cd &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/push.sh"
@@ -63,7 +63,7 @@ tag-yamls:
   script:
     - |
       ssh nutanix@$BASTION_IP "
-        cd /home/nutanix/testapp &&
+        cd /home/nutanix/testapp-cd &&
         echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/update-tags.sh"
