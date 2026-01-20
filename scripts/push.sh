@@ -1,8 +1,8 @@
 #!/bin/bash
 
 COMMIT_SHORT_SHA=$(git rev-parse --short HEAD)
-GITLAB_REPO="10.38.252.79/demo/testapp:$COMMIT_SHORT_SHA"
-GITLAB_REPO_DB="10.38.252.79/demo/testapp-db:$COMMIT_SHORT_SHA"
+GITLAB_REPO="pkhamdee/testapp:$COMMIT_SHORT_SHA"
+GITLAB_REPO_DB="pkhamdee/testapp-db:$COMMIT_SHORT_SHA"
 
 echo "Pushing app image to the registry."
 docker push "$GITLAB_REPO"
