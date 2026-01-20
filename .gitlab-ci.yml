@@ -46,7 +46,7 @@ push-to-registry:
   script:
     - |
       ssh nutanix@$BASTION_IP "
-        cd /home/nutanix/testapp-cd &&
+        cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/push.sh"
@@ -62,6 +62,11 @@ tag-yamls:
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
   script:
+    - |
+      ssh nutanix@$BASTION_IP "
+        cd /home/nutanix/testapp &&
+        echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        git pull
     - |
       ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp-cd &&
