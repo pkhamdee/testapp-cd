@@ -15,8 +15,8 @@ build-and-test:
     - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
   script:
     - |
-      ssh bastion@$BASTION_IP "
-        cd /home/bastion/cicd-exercise &&
+      ssh nutanix@$BASTION_IP "
+        cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/build.sh &&
@@ -41,8 +41,8 @@ push-to-registry:
     - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
   script:
     - |
-      ssh bastion@$BASTION_IP "
-        cd /home/bastion/cicd-exercise &&
+      ssh nutanix@$BASTION_IP "
+        cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/push.sh"
@@ -59,8 +59,8 @@ tag-yamls:
     - ssh-keyscan $BASTION_IP >> ~/.ssh/known_hosts
   script:
     - |
-      ssh bastion@$BASTION_IP "
-        cd /home/bastion/cicd-exercise &&
+      ssh nutanix@$BASTION_IP "
+        cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/update-tags.sh"
