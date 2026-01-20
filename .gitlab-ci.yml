@@ -9,7 +9,7 @@ stages:
 
 build-and-test:
   stage: test
-  image: 10.38.252.79/docker/alpine:3
+  image: alpine:3
   before_script:
     - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh
@@ -35,7 +35,7 @@ build-and-test:
 
 push-to-registry:
   stage: push
-  image: 10.38.252.79/docker/alpine:3
+  image: alpine:3
   before_script:
     - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh
@@ -53,7 +53,7 @@ push-to-registry:
 
 tag-yamls:
   stage: tag
-  image: 10.38.252.79/docker/alpine:3
+  image: alpine:3
   before_script:
     - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh
