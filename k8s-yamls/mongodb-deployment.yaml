@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: mongodb
-        image: gitlab.your-registry-name.com:1234/example-db:example-tag
+        image: pkhamdee/testapp-db:example-tag
         ports:
         - containerPort: 27017
         env:
