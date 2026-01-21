@@ -71,7 +71,7 @@ tag-yamls:
       ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp &&
         echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
-        git pull
+        git pull"
     - |
       ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp-cd &&
