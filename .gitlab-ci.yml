@@ -70,11 +70,11 @@ tag-yamls:
     - |
       ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp &&
-        echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull
     - |
       ssh nutanix@$BASTION_IP "
         cd /home/nutanix/testapp-cd &&
-        echo \"$CI_REGISTRY_PASSWORD\" | podman login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
+        echo \"$CI_REGISTRY_PASSWORD\" | docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" --password-stdin &&
         git pull &&
         bash scripts/update-tags.sh"
