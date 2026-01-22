@@ -18,7 +18,7 @@ spec:
         command: ["sh", "-c", "until nc -z mongodb 27017; do echo waiting for mongodb; sleep 2; done;"]
       containers:
       - name: octopus-nodejs-container
-        image: pkhamdee/testapp:a50e64e
+        image: pkhamdee/testapp:d454b53
         ports:
         - containerPort: 3000
         env:
