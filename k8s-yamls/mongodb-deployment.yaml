@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: mongodb
-        image: pkhamdee/testapp-db:605d3da
+        image: pkhamdee/testapp-db:c0d742f
         ports:
         - containerPort: 27017
         env:
